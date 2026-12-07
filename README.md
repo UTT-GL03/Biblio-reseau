@@ -326,6 +326,51 @@ De fait, les trois éléments ayant le plus d'impact (à peu près à égalité,
 - le réseau du client,
 - le réseau du serveur.
 
+### Impact de l'introduction d'une base de données
+
+Afin de réduire l'impact énérgétique du réseau, nous stockons désormais les données de l'application (`v2.0.0`) dans une base de données (*CouchDB*).
+Cette évolution nous permet, lors de l'affichage d'un article, de charger un seul article plutôt que 3000.
+
+|                 | cpu (s) | screen (s) | mem (B) | disk (B) | network (B) |
+| --------------- | ------- | ---------- | --------| -------- | ----------- |
+| Navigateur      | 0.491   | 18,3       | 2.27e+8 | 0,00     | 4.42e+7     |
+| Serveur Web     | 0.000255| 0,00       | 6,10e+6 | 0,00     | 3.86e+5     |
+| Base de données | 0.492   | 0,00       | 1.78e+8 | 0,00     | 4.38e+7     |
+
+__Tab.11__: Effet sur l'utilisation des ressources de l'introduction d'une base de données dans l'application, lors de la consultation de l'ensemble des documents.
+
+Cette amélioration (cf. Tab.8) est assez spectaculaire avec notamment (pour les valeurs significatives) : 
+
+- une réduction de la quantité de données chargées par le client,
+- une réduction de la charge du CPU sur le client,
+- une réductionde la mémoire vive utilisée par le client,
+- une utilisation des ressources par la base de données négligeable excepté une consommation très importante de mémoire vive (16 fois la quantité nécessaire pour le serveur Web).
+
+ (a)                    | cpu (Wh)   | mem (Wh)   | disk (Wh) | network (Wh)  | screen (Wh) | total (Wh) |
+| --------------------- | ---------- | ---------- | --------- | ------------- | ----------- | ---------- | 
+| Navigateur            | 0.0061     | 0.000089   | 0.0       | 0.23          | 0.071       | 0.30       |
+| Serveur Web           | 0.000027   | 0.000033   | 0.0       | 0.0020        | 0.0         | 0.0020     |
+| Base de données       | 0.0086     | 0.000096   | 0.0       | 0.22          | 0.0         | 0.23       |
+
+| (b)                   | cpu (Wh)   | mem (Wh)   | disk (Wh) | network (Wh)  | screen (Wh) | total (Wh) |
+| --------------------- | ---------- | ---------- | --------- | ------------- | ----------- | ---------- | 
+| Navigateur            | 0.0051     |  0.000068  |  0.0      | 0.11          | 0.068       |  0.19      |
+| Serveur Web           | 0.0000043  |  0.0000032 |  0.0      | 0.11          | 0.0         |  0.0020    |
+| Base de données       | 0.0052     |  0.0000095 |  0.0      | 0.11          | 0.0         |  0.12      |
+
+| (c)                | cpu (Wh)   | mem (Wh)   | disk (Wh) | network (Wh)  | screen (Wh) | total (Wh) |
+| ------------------ | ---------- | ---------- | --------- | ------------- | ----------- | ---------- | 
+| Navigateur         | 0.00085    |  0.000043  |  0.0      | 0.0020        | 0.067       |  0.070     |
+| Serveur Web        | 0.0000044  |  0.0000032 |  0.0      | 0.0020        | 0.0         |  0.0020    |
+| Base de données    | 0.00090    |  0.0000091 |  0.0      | 0.0000062     | 0.0         |  0.0010    |
+
+__Tab.12__: Effet sur la consommation énergétique de l'introduction d'une base de données dans l'application, lors de la consultation de la page d'accueil (premier tableau), du titres des documents (deuxième tableau) et d'un document complet (troisième tableau).
+
+Pour la consultation d'un document, cette forte diminution de l'utilisation des ressources se traduit par une consommation énérgétique estimée (cf. Tab.9b) quasiment minimale puisqu'à peine supérieure à celle de l'écran.
+
+Concernant la consultation des document en générals (cf. Tab.9a), par contre, l'ajout de la base de données a eu pour seul effet notable de remplacer la consommation du réseau du serveur Web par celle du réseau de la base de données.
+Pour réduire cette consommation, nous devons maintenant réduire drastiquement la quantité de données chargées par la page des titres du journal.
+
 ### Stratégie de limitation du nombre d'éléments affichés
 
 Dans une médiathèque, les livres mis en avant sont souvent les derniers à avoir été ajoutés à la collection, tandis que les évènements mis en avant sont ceux qui ont bientôt lieu. Nous affichons déjà un nombre limité de documents et d'évènements sur la page d'accueil, mais nous chargeons l'entièreté de la base pour cela. Nous allons donc filtrer les données au moment de les récupérer plutôt qu'après, et les trier, par date d'ajout pour les documents et par date pour les évènements.
