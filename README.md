@@ -326,6 +326,9 @@ De fait, les trois éléments ayant le plus d'impact (à peu près à égalité,
 - le réseau du client,
 - le réseau du serveur.
 
+### Stratégie de limitation du nombre d'éléments affichés
+
+Dans une médiathèque, les livres mis en avant sont souvent les derniers à avoir été ajoutés à la collection, tandis que les évènements mis en avant sont ceux qui ont bientôt lieu. Nous affichons déjà un nombre limité de documents et d'évènements sur la page d'accueil, mais nous chargeons l'entièreté de la base pour cela. Nous allons donc filtrer les données au moment de les récupérer plutôt qu'après, et les trier, par date d'ajout pour les documents et par date pour les évènements.
 
 
 
