@@ -1,0 +1,10 @@
+{
+  "index": {
+    "fields": [
+      {"objectType" : "asc"},
+      {"date" : "asc"}
+    ]
+  },
+  "name": "events-by-soonest",
+  "type": "json"
+}

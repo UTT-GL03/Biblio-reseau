@@ -33,3 +33,17 @@ services:
     depends_on:
       backend:
         condition: service_healthy
+
+  index:
+    image: curlimages/curl
+    entrypoint: ["/bin/sh","-c"]
+    volumes:
+      - ./backend/events-by-soonest.json:/events-by-soonest.json
+      - ./backend/docs-by-latest.json:/docs-by-latest.json
+    command:
+      - |
+        curl -X POST http://backend:5984/biblio-reseau/_index -H "Content-Type: application/json" -d @/events-by-soonest.json -u '${COUCHDB_USER}:${COUCHDB_PASSWORD}'
+        curl -X POST http://backend:5984/biblio-reseau/_index -H "Content-Type: application/json" -d @/docs-by-latest.json -u '${COUCHDB_USER}:${COUCHDB_PASSWORD}'
+    depends_on:
+      accessible_backend:
+        condition: service_completed_successfully

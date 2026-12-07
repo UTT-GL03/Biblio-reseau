@@ -1,0 +1,10 @@
+{
+  "index": {
+    "fields": [
+      {"objectType" : "desc"},
+      {"added" : "desc"}
+    ]
+  },
+  "name": "docs-by-latest",
+  "type": "json"
+}

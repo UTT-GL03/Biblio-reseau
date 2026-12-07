@@ -4,22 +4,32 @@ import { Link } from 'react-router'
 function AffichageDocuments({limite, titre=true}){
 
   const [documentsByRow, setDocumentsByRow] = useState([])
+  const [nextBookmarkDoc, setNextBookmarkDoc] = useState()
+  const [requestedBookmarkDoc, setRequestedBookmarkDoc] = useState()
 
     useEffect(() => {
-        fetch('http://localhost:5984/biblio-reseau/_all_docs?include_docs=true')
+        fetch('http://localhost:5984/biblio-reseau/_find', {
+            method: 'POST',
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              selector: { objectType:"document" },
+              sort: [{ added: "desc" }],
+              fields: [ "_id", "title", "creator", "type", "tags" ],
+              bookmark: requestedBookmarkDoc,
+              limit: 3
+            })
+        })
         .then(x => x.json())
         .then(data => {
-            const documents = data.rows.filter(x => x.doc.objectType == "document")
-            const documentsAffiches = limite
-              ? documents.slice(0, limite)
-              : documents
-            setDocumentsByRow(
-                Object.values(
-                    Object.groupBy(documentsAffiches, (x, i) => Math.floor(i/3))
+            setDocumentsByRow([
+                ...documentsByRow,
+                ...Object.values(
+                    Object.groupBy(data.docs, (x, i) => Math.floor(i/3))
                 )
-            )
+            ])
+        setNextBookmarkDoc(data.bookmark)
         })
-    }, [])
+    }, [requestedBookmarkDoc])
 
     return (
       <main>
@@ -28,12 +38,15 @@ function AffichageDocuments({limite, titre=true}){
                 {documentsByRow.map((x, i) =>
 
                     <div key={i} className="grid headlines">
-                        {x.map(({doc}, j) =>
+                        {x.map((doc, j) =>
               				<MiniatureDocument {...doc} key={j} />
             			)}
           			</div>
         		)}
        		</div>
+        <button type="submit" onClick={ () => setRequestedBookmarkDoc(nextBookmarkDoc) }>
+          Suivant
+        </button>
         </main>
     ) 
 }

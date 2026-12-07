@@ -9,7 +9,8 @@
       "langue":"{{random 'Français' 'Anglais' 'Espagnol' 'Portugais' 'Russe' 'Grec' 'Italien' 'Queshua'}}",
       "type": "{{random 'Livre' 'Presse' 'Musique' 'Film'}}",
       "disponibility":"{{random 'Emprunté' 'Disponible'}}",
-      "issued": "{{date '1500-01-01' '2026-10-12' 'YYYY-MM-DD'}}",
+      "issued": "{{date '1500-01-01' '2026-12-07' 'YYYY-MM-DD'}}",
+      "added": "{{date '2000-01-01' '2026-12-07' 'YYYY-MM-DD'}}",
       "tags": [{{#repeat min=1 max=5 comma=true}}"{{company min=1 max=2}}"{{/repeat}}],
       "content": "{{#repeat min=1 max=15 comma=false}}{{lorem min=5 max=120}}\n\n{{/repeat}}",
       "identifiant":"{{int 1000000000 9999999999}}", 
@@ -21,7 +22,7 @@
       "objectType": "evenement",
       "title": "{{lorem min=1 max=20}}",
       "creator": "{{firstName}} {{lastName}}",
-      "issued": "{{date '2026-10-12' '2026-12-31' 'YYYY-MM-DD hh:mm'}}",
+      "date": "{{date '2026-10-12' '2027-12-31' 'YYYY-MM-DD hh:mm'}}",
       "lieu": "{{random 'Troyes' 'Bréviandes' 'La Rivière-de-Corps' 'La Chapelle Saint-Luc' 'Pont-Sainte-Marie' 'Buchères' 'Saint-André-les-Vergers' 'Saint-Parres-aux-Tertres' 'Saint-Germain' 'Sainte-Savine' 'Saint-Julien-Les-Villas'}}",
       "description": "{{#repeat min=1 max=15 comma=false}}{{lorem min=5 max=120}}\n\n{{/repeat}}",
       "image": "{{random 'image1.png' 'image2.png' 'image3.png' 'image4.png'}}"

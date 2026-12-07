@@ -25,13 +25,13 @@ function DetailsEvenement() {
     )
   }
 
-  const { title, creator, issued, lieu, description } = evenement
+  const { title, creator, date, lieu, description } = evenement
 
   return (
     <main className="container">
       <h3>{title}</h3>
       <p>Créateur : {creator}</p>
-      <p>Date : {issued}</p>
+      <p>Date : {date}</p>
       <p>Lieu : {lieu}</p>
       <p className='content'>Description de l'événement : {description}</p>
 

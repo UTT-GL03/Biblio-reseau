@@ -14,7 +14,7 @@ function DetailsDocument() {
 
     }, [id])
 
-  	const {title, creator, issued, content, editeur, disponibility, identifiant, type, tags, langue} = document
+  	const {title, creator, issued, added, content, editeur, disponibility, identifiant, type, tags, langue} = document
 
   	return (
 		<main className="container document">
@@ -23,6 +23,7 @@ function DetailsDocument() {
 		<p>Type : {type}</p>
 		<p>Langue : {langue}</p>
 		<p className='date'>Date de parution : {issued}</p>
+		<p className='date'>Date d'ajout : {added}</p>
 		<p>Edité par : {editeur}</p>
 		<p>Disponibilité : {disponibility}</p>
 		<p>Identifiant : {identifiant}</p>

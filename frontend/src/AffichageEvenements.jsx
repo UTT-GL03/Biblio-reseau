@@ -4,22 +4,36 @@ import { Link } from 'react-router'
 function AffichageEvenements({limite, titre=true}){
     
     const [evenementsByRow, setEvenementsByRow] = useState([])
+    const [nextBookmarkEvent, setNextBookmarkEvent] = useState()
+    const [requestedBookmarkEvent, setRequestedBookmarkEvent] = useState()
+    
+
+    let now = new Date();
+    let current_date = now.toISOString().split('T')[0]
 
     useEffect(() => {
-        fetch('http://localhost:5984/biblio-reseau/_all_docs?include_docs=true')
+        fetch('http://localhost:5984/biblio-reseau/_find', {
+            method: 'POST',
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              selector: { objectType:"evenement", date: { "$gte": current_date } },
+              sort: [{ date: "asc" }],
+              fields: [ "_id", "title", "date", "lieu" ],
+              bookmark: requestedBookmarkEvent,
+              limit: 3
+            })
+        })
         .then(x => x.json())
         .then(data => {
-            const evenements = data.rows.filter(x => x.doc.objectType == "evenement")
-            const evenementsAffiches = limite
-              ? evenements.slice(0, limite)
-              : evenements
-            setEvenementsByRow(
-                Object.values(
-                    Object.groupBy(evenementsAffiches, (x, i) => Math.floor(i/3))
+            setEvenementsByRow([
+                ...evenementsByRow,
+                ...Object.values(
+                    Object.groupBy(data.docs, (x, i) => Math.floor(i/3))
                 )
-            )
+            ])
+        setNextBookmarkEvent(data.bookmark)
         })
-    }, [])
+    }, [requestedBookmarkEvent])
     
     return (
       <main>
@@ -28,24 +42,27 @@ function AffichageEvenements({limite, titre=true}){
                 {evenementsByRow.map((x, i) =>
 
                     <div key={i} className="grid headlines">
-                        {x.map(({doc}, j) =>
+                        {x.map((doc, j) =>
               <MiniatureEvenement {...doc} key={j} />
             )}
           </div>
         )}
         </div>
+        <button type="submit" onClick={ () => setRequestedBookmarkEvent(nextBookmarkEvent) }>
+          Suivant
+        </button>
         </main>
     ) 
 }
 
 
-function MiniatureEvenement({title, issued, lieu, _id}){
+function MiniatureEvenement({title, date, lieu, _id}){
     return (
     <div className='headline'>
       <Link to={'/evenements/' + _id}>
         <h3>{title}</h3>
       </Link>
-       <p>Date : {issued}</p>
+       <p>Date : {date}</p>
        <p>Lieu : {lieu}</p>
     </div>
   )
