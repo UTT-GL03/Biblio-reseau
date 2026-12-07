@@ -331,13 +331,13 @@ De fait, les trois éléments ayant le plus d'impact (à peu près à égalité,
 Afin de réduire l'impact énérgétique du réseau, nous stockons désormais les données de l'application (`v2.0.0`) dans une base de données (*CouchDB*).
 Cette évolution nous permet, lors de l'affichage d'un article, de charger un seul article plutôt que 3000.
 
-|                    | cpu (s)                               | screen (s) | mem (B) | disk (B) | network (B) |
-| ------------------ | ------------------------------------- | ---------- | --------| -------- | ----------- |
-| Navigateur         | <del>0,133</del><br/><add>0,0754</add>| 17,6 | <del>1,56e+8</del><br/><add>1,24e+8</add> | 0,00 | <del>1,22e+7</del><br/><add>3,64e+5</add> |
-| Serveur Web | <del>0,000856</del><br/><add>0,000210</add> | 0,00 | 5,56e+6  | 0,00 | <del>1,22e+7</del><br/><add>3,62e+5</add>
-| Base de données | <del>0</del><br/><add>0,0357</add> | 0,00 | <del>0</del><br/><add>1,27e+8</add> | 0,00 | <del>0</del><br/><add>1,80e+3</add>
+|                 | cpu (s) | screen (s) | mem (B) | disk (B) | network (B) |
+| --------------- | ------- | ---------- | --------| -------- | ----------- |
+| Navigateur      | 0.491   | 18,3       | 2.27e+8 | 0,00     | 4.42e+7     |
+| Serveur Web     | 0.000255| 0,00       | 6,10e+6 | 0,00     | 3.86e+5     |
+| Base de données | 0.492   | 0,00       | 1.78e+8 | 0,00     | 4.38e+7     |
 
-__Tab.8__: Effet sur l'utilisation des ressources de l'introduction d'une base de données dans l'application, lors de la consultation de l'ensemble des documents.
+__Tab.11__: Effet sur l'utilisation des ressources de l'introduction d'une base de données dans l'application, lors de la consultation de l'ensemble des documents.
 
 Cette amélioration (cf. Tab.8) est assez spectaculaire avec notamment (pour les valeurs significatives) : 
 
@@ -358,7 +358,7 @@ Cette amélioration (cf. Tab.8) est assez spectaculaire avec notamment (pour les
 | Serveur Web     | <del>0,000074</del><br/>0,0000037 | <del>0,000021</del><br/>0,0000029 | 0,0 | <del><mark>0,063</mark></del><br/>0,0019 | 0,0 | <del>0,064</del><br/>0,0019 |
 | Base de données | <del>0</del><br/>0,00062 | <del>0</del><br/>0,000065 | 0,0 | <del>0</del><br/>0,0000092 | 0,0 | <del>0</del><br/>0,00070 |
 
-__Tab.9__: Effet sur la consommation énergétique de l'introduction d'une base de données dans l'application, lors de la consultation des titres du journal (premier tableau) et d'un article (second tableau).
+__Tab.12__: Effet sur la consommation énergétique de l'introduction d'une base de données dans l'application, lors de la consultation des titres du journal (premier tableau) et d'un article (second tableau).
 
 Pour la consultation d'un article, cette forte diminution de l'utilisation des ressources se traduit par une consommation énérgétique estimée (cf. Tab.9b) quasiment minimale puisqu'à peine supérieure à celle de l'écran.
 
