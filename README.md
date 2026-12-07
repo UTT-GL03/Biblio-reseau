@@ -346,25 +346,23 @@ Cette amélioration (cf. Tab.8) est assez spectaculaire avec notamment (pour les
 - une réductionde la mémoire vive utilisée par le client,
 - une utilisation des ressources par la base de données négligeable excepté une consommation très importante de mémoire vive (16 fois la quantité nécessaire pour le serveur Web).
 
+ (a)                    | cpu (Wh)   | mem (Wh)   | disk (Wh) | network (Wh)  | screen (Wh) | total (Wh) |
+| --------------------- | ---------- | ---------- | --------- | ------------- | ----------- | ---------- | 
+| Navigateur            | 0.0061     | 0.000089   | 0.0       | 0.23          | 0.071       | 0.30       |
+| Serveur Web           | 0.000027   | 0.000033   | 0.0       | 0.0020        | 0.0         | 0.0020     |
+| Base de données       | 0.0086     | 0.000096   | 0.0       | 0.22          | 0.0         | 0.23       |
 
-│ (index)                        │ cpu (Wh)    │ mem (Wh)    │ disk (Wh) │ network (Wh) │ screen (Wh) │ total (Wh) │
-|------------------------------- | ----------- |------------ | --------- | ------------ | ----------- | ---------- |
-│ greenframe-runner              │ '0.0061'    │ '0.000089'  │ '0.0'     │ '0.23'       │ '0.071'     │ '0.30'     │
-│ biblio-reseau-static_hosting-1 │ '0.0000045' │ '0.0000033' │ '0.0'     │ '0.0020'     │ '0.0'       │ '0.0020'   │
-│ biblio-reseau-backend-1        │ '0.0086'    │ '0.000096'  │ '0.0'     │ '0.22'       │ '0.0'       │ '0.23'     │
+| (b)                   | cpu (Wh)   | mem (Wh)   | disk (Wh) | network (Wh)  | screen (Wh) | total (Wh) |
+| --------------------- | ---------- | ---------- | --------- | ------------- | ----------- | ---------- | 
+| Navigateur            | 0.0051     |  0.000068  |  0.0      | 0.11          | 0.068       |  0.19      |
+| Serveur Web           | 0.0000043  |  0.0000032 |  0.0      | 0.11          | 0.0         |  0.0020    |
+| Base de données       | 0.0052     |  0.0000095 |  0.0      | 0.11          | 0.0         |  0.12      |
 
-│ (index)                        │ cpu (Wh)    │ mem (Wh)    │ disk (Wh) │ network (Wh) │ screen (Wh) │ total (Wh) │
-| ------------------------------ | ----------- | ----------- | --------- | ------------ | ----------- | ---------- |
-│ greenframe-runner              │ '0.0051'    │ '0.000068'  │ '0.0'     │ '0.11'       │ '0.068'     │ '0.19'     │
-│ biblio-reseau-static_hosting-1 │ '0.0000043' │ '0.0000032' │ '0.0'     │ '0.0020'     │ '0.0'       │ '0.0020'   │
-│ biblio-reseau-backend-1        │ '0.0052'    │ '0.000095'  │ '0.0'     │ '0.11'       │ '0.0'       │ '0.12'     │
-
-│ (index)                        │ cpu (Wh)    │ mem (Wh)    │ disk (Wh) │ network (Wh) │ screen (Wh) │ total (Wh) │
-| ------------------------------ | ----------- | ----------- | --------- | ------------ | ----------- | ---------- |
-│ greenframe-runner              │ '0.00085'   │ '0.000043'  │ '0.0'     │ '0.0020'     │ '0.067'     │ '0.070'    │
-│ biblio-reseau-static_hosting-1 │ '0.0000044' │ '0.0000032' │ '0.0'     │ '0.0020'     │ '0.0'       │ '0.0020'   │
-│ biblio-reseau-backend-1        │ '0.00090'   │ '0.000091'  │ '0.0'     │ '0.0000062'  │ '0.0'       │ '0.0010'   │
-
+| (c)                | cpu (Wh)   | mem (Wh)   | disk (Wh) | network (Wh)  | screen (Wh) | total (Wh) |
+| ------------------ | ---------- | ---------- | --------- | ------------- | ----------- | ---------- | 
+| Navigateur         | 0.00085    |  0.000043  |  0.0      | 0.0020        | 0.067       |  0.070     |
+| Serveur Web        | 0.0000044  |  0.0000032 |  0.0      | 0.0020        | 0.0         |  0.0020    |
+| Base de données    | 0.00090    |  0.0000091 |  0.0      | 0.0000062     | 0.0         |  0.0010    |
 
 __Tab.12__: Effet sur la consommation énergétique de l'introduction d'une base de données dans l'application, lors de la consultation de la page d'accueil (premier tableau), du titres des documents (deuxième tableau) et d'un document complet (troisième tableau).
 
