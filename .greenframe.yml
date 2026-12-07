@@ -9,4 +9,4 @@ scenarios:
     path: ./scenarios/consult_document.js
 containers:
   - biblio-reseau-static_hosting-1
-  - qvotidie-backend-1
+  - biblio-reseau-backend-1
