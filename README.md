@@ -371,10 +371,34 @@ Pour la consultation d'un document, cette forte diminution de l'utilisation des 
 Concernant la consultation des document en générals (cf. Tab.9a), par contre, l'ajout de la base de données a eu pour seul effet notable de remplacer la consommation du réseau du serveur Web par celle du réseau de la base de données.
 Pour réduire cette consommation, nous devons maintenant réduire drastiquement la quantité de données chargées par la page des titres du journal.
 
-### Stratégie de limitation du nombre d'éléments affichés
+### Limitation du nombre d'éléments affichés
 
 Dans une médiathèque, les livres mis en avant sont souvent les derniers à avoir été ajoutés à la collection, tandis que les évènements mis en avant sont ceux qui ont bientôt lieu. Nous affichons déjà un nombre limité de documents et d'évènements sur la page d'accueil, mais nous chargeons l'entièreté de la base pour cela. Nous allons donc filtrer les données au moment de les récupérer plutôt qu'après, et les trier, par date d'ajout pour les documents et par date pour les évènements.
 
+Par ailleurs, comme nous l'avions défini au départ, il est d'usage et souhaitable d'avoir accès aux anciens documents ou aux anciens événements.
+Par conséquent, l'application permettra de charger d'autres documents et d'autres événement à la demande de l'usager et de manière progressive.
+
+![More](./docs/headlines2_screenshot.png)
+__Fig.4__: Chargement progressif (à la demande) des titres des documents (copie d'écran).
+
+|                 | cpu (Wh)   | mem (Wh)   | disk (Wh) | network (Wh)       | screen (Wh) | total (Wh)   |
+| --------------- | ---------- | ---------- | --------- | ------------------ | ----------- | ------------ | 
+| Navigateur      | <del>0,0027</del><br/>0,00067 | <del>0,000058</del><br/>0,000043 | 0,0 | <del><mark>0,062</mark></del><br/>0,0019 | <mark>0,069</mark> | <del>0,13</del><br/>0,072 |
+| Serveur Web     | 0,0000043 | 0,0000029 | 0,0 | 0,0019 | 0,0 | 0,0019 |
+| Base de données | <del>0,0033</del><br/>0,00076 | 0,000066 | 0,0 | <del><mark>0,064</mark></del><br/>0,000036 | 0,0 | <del>0,067</del><br/>0,00086 |
+
+__Tab.13__ : Effet sur la consommation énergétique du chargement progressif (à la demande) lors de la consultation des titres des documents.
+
+L'implémentation de la stratégie en question (`v2.0.1`, cf. Fig.4) a l'effet attendu (cf. Tab.10) : là aussi, la consommation électrique de l'ensemble des composants se retrouve réduite quasiment à celle de l'écran.
+
+On pourrait bien-sûr opposer le fait que, dès lors, si l'on souhaitait afficher l'ensemble des éléments, la consommation serait supérieure à celle qu'elle était avant la mise en place du chargement progressif.
+Cependant, la centaine de clics qui serait nécessaire rend ce scénario d'utilisation peu probable, d'autant plus que les documents ajoutés le plus récemment sont affichés en premier.
+
+Pour résumer, le passage à l'échelle de 25 document de presse à 5000 (correspondant respectivement aux données d'une journée et de plusieurs mois), avait entraîné un triplement de la consommation électrique.
+Par des techniques simples de base de données (sélection du document pertinent, projection des attributs nécessaires et pagination des résultats), la consommation électrique est revenue a ses valeurs initiales.
+En l'état, la consommation électrique est constante par rapport à la volumétrie des articles de journal, et à un niveau si bas que la part due au CPU, à la mémoire et au réseau est négligeable par rapport à celle de l'écran.
+
+L'enjeu dans les améliorations à venir de l'application sera de veiller à conserver cette sobriété.
 
 
 
