@@ -383,9 +383,9 @@ __Fig.4__: Chargement progressif (à la demande) des titres des documents (copie
 
 |                 | cpu (Wh)   | mem (Wh)   | disk (Wh) | network (Wh)       | screen (Wh) | total (Wh)   |
 | --------------- | ---------- | ---------- | --------- | ------------------ | ----------- | ------------ | 
-| Navigateur      | <del>0.0061</del><br/>0,00075 | <del>0,000058</del><br/>0,000044 | 0,0 | <del><mark>0,062</mark></del><br/>0,0020 | <mark>0,069</mark> | <del>0,13</del><br/>0,072 |
-| Serveur Web     | 0,0000043 | 0,0000029 | 0,0 | 0,0019 | 0,0 | 0,0019 |
-| Base de données | <del>0,0033</del><br/>0,00076 | 0,000066 | 0,0 | <del><mark>0,064</mark></del><br/>0,000036 | 0,0 | <del>0,067</del><br/>0,00086 |
+| Navigateur      | <del>0.0061</del><br/>0,00075 | <del>0,000058</del><br/>0,000044 | 0,0 | <del><mark>0,023</mark></del><br/>0,0020 | <mark>0,067</mark> | <del>0,30</del><br/>0,070 |
+| Serveur Web     | 0,0000046 | 0,0000033 | 0,0 | 0,0020 | 0,0 | 0,0020 |
+| Base de données | <del>0,0086</del><br/>0,00083 | 0,000093 | 0,0 | <del><mark>0,22</mark></del><br/>0,000031 | 0,0 | <del>0,23</del><br/>0,00096 |
 
 __Tab.13__ : Effet sur la consommation énergétique du chargement progressif (à la demande) lors de la consultation des titres des documents.
 
