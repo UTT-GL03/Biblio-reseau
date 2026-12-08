@@ -383,7 +383,7 @@ __Fig.4__: Chargement progressif (à la demande) des titres des documents (copie
 
 |                 | cpu (Wh)   | mem (Wh)   | disk (Wh) | network (Wh)       | screen (Wh) | total (Wh)   |
 | --------------- | ---------- | ---------- | --------- | ------------------ | ----------- | ------------ | 
-| Navigateur      | <del>0,0027</del><br/>0,00067 | <del>0,000058</del><br/>0,000043 | 0,0 | <del><mark>0,062</mark></del><br/>0,0019 | <mark>0,069</mark> | <del>0,13</del><br/>0,072 |
+| Navigateur      | <del>0.0061</del><br/>0,00075 | <del>0,000058</del><br/>0,000044 | 0,0 | <del><mark>0,062</mark></del><br/>0,0020 | <mark>0,069</mark> | <del>0,13</del><br/>0,072 |
 | Serveur Web     | 0,0000043 | 0,0000029 | 0,0 | 0,0019 | 0,0 | 0,0019 |
 | Base de données | <del>0,0033</del><br/>0,00076 | 0,000066 | 0,0 | <del><mark>0,064</mark></del><br/>0,000036 | 0,0 | <del>0,067</del><br/>0,00086 |
 
