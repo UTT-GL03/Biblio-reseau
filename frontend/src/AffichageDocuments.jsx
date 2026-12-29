@@ -43,10 +43,14 @@ function AffichageDocuments({limite, titre=true}){
             			)}
           			</div>
         		)}
+            
        		</div>
-        <button type="submit" onClick={ () => setRequestedBookmarkDoc(nextBookmarkDoc) }>
-          Suivant
-        </button>
+
+        <div className='container'>
+          <button type="submit" className="bouton bouton-suivant" onClick={ () => setRequestedBookmarkDoc(nextBookmarkDoc) }>
+            Afficher plus de documents
+          </button>
+        </div>
         </main>
     ) 
 }

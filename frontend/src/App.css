@@ -44,19 +44,23 @@ html p{
   font-size: smaller;
 }
 
-.bouton {
+.bouton, [type=submit].bouton {
   border-radius: 10px;
   background-color: var(--button-color);
   color: white;
   padding: 10px 15px;
   margin: 10px 0px;
+  border: 0px;
   font-size: 15px;
 }
 
-.bouton:hover {
+.bouton:hover, [type=submit].bouton:hover {
   text-decoration: none;
   background-color: var(--button-hover-color);
 }
+
+/*[type=submit].bouton {
+}*/
 
 
 
@@ -85,22 +89,24 @@ html p{
 
 /*    NOTICE BOARDS RULES     */
 
-.big-list {
+.container.big-list {
   background-color: var(--bg-color);
   border-radius: 20px;
+  padding: 15px;
 }
+
+.container.big-list > *:not(:last-child) {
+    margin-bottom: 15px; 
+} 
 
 .headlines {
   background-color: var(--bg-color);
   border-radius: 20px;
-  padding: 10px;
-  margin: 5px; 
 }
 
 .headline {
   background-color: white;
   padding: 10px;
-  margin: 5px; 
   font-size: 13px;
   border-radius: 15px;
 }

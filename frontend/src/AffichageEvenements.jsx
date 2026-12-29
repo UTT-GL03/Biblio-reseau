@@ -39,19 +39,21 @@ function AffichageEvenements({limite, titre=true}){
       <main>
         { titre? (<h1>Tableau d'affichage des évènements</h1>) : ('')}
         <div className='container big-list'>
-                {evenementsByRow.map((x, i) =>
+          {evenementsByRow.map((x, i) =>
+            <div key={i} className="grid headlines">
+                {x.map((doc, j) =>
+                  <MiniatureEvenement {...doc} key={j} />
+                )}
+            </div>
+          )}
 
-                    <div key={i} className="grid headlines">
-                        {x.map((doc, j) =>
-              <MiniatureEvenement {...doc} key={j} />
-            )}
-          </div>
-        )}
         </div>
-        <button type="submit" onClick={ () => setRequestedBookmarkEvent(nextBookmarkEvent) }>
-          Suivant
-        </button>
-        </main>
+        <div className='container'>
+          <button type="submit" className="bouton bouton-suivant" onClick={ () => setRequestedBookmarkEvent(nextBookmarkEvent) }>
+            Afficher plus d'évènements
+          </button>
+        </div>
+      </main>
     ) 
 }
 
