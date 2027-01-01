@@ -458,7 +458,7 @@ Pour conclure, l'ajout de la barre de recherche à pour but de limiter l'impact 
 
 On peut aussi voir via l'analyse de l'ecoIndex que, malgré l'ajout d'une barre de recherche, notre application garde de très bon score : 
 
-![capture d'écran analyse impact ecoIdex(./image/capture_ecran_ecoindex_barre_recherche.png)
+![capture d'écran analyse impact ecoIdex](./image/capture_ecran_ecoindex_barre_recherche.png)
 **Fig. 10 :** Visualisation de l'impact environnemental avec ecoIdex
 
 On voit que, en règle générale, nous restons sur un score global de A. 
