@@ -1,0 +1,10 @@
+{
+  "index": {
+    "fields": [
+      {"objectType" : "desc"},
+      {"title" : "desc"}
+    ]
+  },
+  "name": "events-title-desc",
+  "type": "json"
+}

@@ -1,0 +1,10 @@
+{
+  "index": {
+    "fields": [
+      {"objectType" : "desc"},
+      {"date" : "desc"}
+    ]
+  },
+  "name": "events-by-furthest",
+  "type": "json"
+}

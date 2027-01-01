@@ -1,0 +1,10 @@
+{
+  "index": {
+    "fields": [
+      {"objectType" : "asc"},
+      {"issued" : "asc"}
+    ]
+  },
+  "name": "docs-issued-latest",
+  "type": "json"
+}

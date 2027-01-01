@@ -7,7 +7,6 @@ function AffichageEvenements({limite, titre=true}){
     const [nextBookmarkEvent, setNextBookmarkEvent] = useState()
     const [requestedBookmarkEvent, setRequestedBookmarkEvent] = useState()
     
-
     let now = new Date();
     let current_date = now.toISOString().split('T')[0]
 
@@ -16,11 +15,11 @@ function AffichageEvenements({limite, titre=true}){
             method: 'POST',
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-              selector: { objectType:"evenement", date: { "$gte": current_date } },
-              sort: [{ date: "asc" }],
-              fields: [ "_id", "title", "date", "lieu" ],
-              bookmark: requestedBookmarkEvent,
-              limit: 3
+                selector: { objectType:"evenement", date: { "$gte": current_date } },
+                sort: [{ date: "asc" }],
+                fields: [ "_id", "title", "date", "lieu" ],
+                bookmark: requestedBookmarkEvent,
+                limit: limite
             })
         })
         .then(x => x.json())
@@ -31,43 +30,43 @@ function AffichageEvenements({limite, titre=true}){
                     Object.groupBy(data.docs, (x, i) => Math.floor(i/3))
                 )
             ])
-        setNextBookmarkEvent(data.bookmark)
+            setNextBookmarkEvent(data.bookmark)
         })
     }, [requestedBookmarkEvent])
     
     return (
-      <main>
-        { titre? (<h1>Tableau d'affichage des évènements</h1>) : ('')}
-        <div className='container big-list'>
-          {evenementsByRow.map((x, i) =>
-            <div key={i} className="grid headlines">
-                {x.map((doc, j) =>
-                  <MiniatureEvenement {...doc} key={j} />
+        <main>
+            { titre? (<h1>Tableau d'affichage des évènements</h1>) : ('')}
+            <div className='container big-list'>
+                {evenementsByRow.map((x, i) =>
+                    <div key={i} className="grid headlines">
+                        {x.map((doc, j) =>
+                            <MiniatureEvenement {...doc} key={j} />
+                        )}
+                    </div>
                 )}
             </div>
-          )}
 
-        </div>
-        <div className='container'>
-          <button type="submit" className="bouton bouton-suivant" onClick={ () => setRequestedBookmarkEvent(nextBookmarkEvent) }>
-            Afficher plus d'évènements
-          </button>
-        </div>
-      </main>
+            <div className='container'>
+                <button type="submit" className="bouton bouton-suivant" onClick={ () => setRequestedBookmarkEvent(nextBookmarkEvent) }>
+                    Afficher plus d'évènements
+                </button>
+            </div>
+        </main>
     ) 
 }
 
 
-function MiniatureEvenement({title, date, lieu, _id}){
+export function MiniatureEvenement({title, date, lieu, _id}){
     return (
-    <div className='headline'>
-      <Link to={'/evenements/' + _id}>
-        <h3>{title}</h3>
-      </Link>
-       <p>Date : {date}</p>
-       <p>Lieu : {lieu}</p>
-    </div>
-  )
+        <div className='headline'>
+            <Link to={'/evenements/' + _id}>
+                <h3>{title}</h3>
+            </Link>
+            <p>Date : {date}</p>
+            <p>Lieu : {lieu}</p>
+        </div>
+    )
 }
 
 export default AffichageEvenements

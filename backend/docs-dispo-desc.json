@@ -1,0 +1,10 @@
+{
+  "index": {
+    "fields": [
+      {"objectType" : "asc"},
+      {"disponibility" : "desc"}
+    ]
+  },
+  "name": "docs-dispo-desc",
+  "type": "json"
+}

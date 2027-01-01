@@ -1,88 +1,190 @@
 /*    GENERAL RULES     */
 
 :root {
-  --bg-color: #c7cbff;
-  --tag-bg-color: hsl(237, 100%, 96%);
-  --button-color: #51558a;
-  --button-hover-color: #62669a;
+    --bg-color: #c7cbff;
+    --tag-bg-color: hsl(237, 100%, 96%);
+    --button-color: #51558a;
+    --button-hover-color: #62669a;
+    --angle-radius: 15px;
 }
 
 body {
-  padding-bottom: 50px;
+    padding-bottom: 50px;
 }
 
 a {
-  text-decoration: none;
-  transition: none;
+    text-decoration: none;
+    transition: none;
 }
 
 a:hover {
-  text-decoration: underline var(--bg-color);
+    text-decoration: underline var(--bg-color);
 }
 
 h1 {
-  text-align: center;
-  margin: 30px;
+    text-align: center;
+    margin: 30px;
 }
 
 h2 {
-  text-align: center;
-  padding-top: 20px;
+    text-align: center;
+    padding-top: 20px;
 }
 
-html p{
-  margin-top: 1px;
-  margin-bottom: 5px;
-  margin-right: 1px;
-  margin-left: 1px;
-  font-size: 13px;
+html p {
+    margin-top: 1px;
+    margin-bottom: 5px;
+    margin-right: 1px;
+    margin-left: 1px;
+    font-size: 13px;
 }
 
 .titre {
-  padding: 10px 20px;
-  border-radius: 16px;
-  font-size: smaller;
+    padding: 10px 20px;
+    border-radius: var(--angle-radius);
+    font-size: smaller;
 }
 
-.bouton, [type=submit].bouton {
-  border-radius: 10px;
-  background-color: var(--button-color);
-  color: white;
-  padding: 10px 15px;
-  margin: 10px 0px;
-  border: 0px;
-  font-size: 15px;
+.bouton,
+[type=submit].bouton-suivant {
+    border-radius: 10px;
+    background-color: var(--button-color);
+    color: white;
+    padding: 10px 15px;
+    margin: 10px 0px;
+    border: 0px;
+    font-size: 15px;
 }
 
-.bouton:hover, [type=submit].bouton:hover {
-  text-decoration: none;
-  background-color: var(--button-hover-color);
+.bouton:hover,
+[type=submit].bouton-suivant:hover {
+    text-decoration: none;
+    background-color: var(--button-hover-color);
 }
 
 /*[type=submit].bouton {
 }*/
 
+.message {
+    background-color: white;
+    padding: 20px;
+    font-size: 13px;
+    border-radius: var(--angle-radius);
+    text-align: center;
+}
+
+.message h3 {
+    font-size: 17px;
+    margin: 0px;
+}
+
 
 
 /*   NAVIGATION RULES     */
 .navigation {
-  text-align: center;
-  background-color: var(--tag-bg-color);
-  margin-bottom: 30px;
+    background-color: var(--tag-bg-color);
+    margin-bottom: 30px;
 }
 
 .navigation h6 {
-  color: var(--pico-h1-color);
+    color: var(--pico-h1-color);
 }
 
 .navigation a {
-  padding-top: 15px;
-  text-decoration: none;
-  background-color: var(--tag-bg-color);
+    padding-top: 15px;
+    text-decoration: none;
+    background-color: var(--tag-bg-color);
+    text-align: center;
 }
 
 .navigation a:hover {
-  background-color: var(--bg-color);
+    background-color: var(--bg-color);
+}
+
+
+
+/*    SEARCH RULES     */
+
+.container.recherche {
+    background-color: var(--bg-color);
+    border-radius: var(--angle-radius);
+    padding: 25px;
+    margin-bottom: 30px;
+}
+
+.container.recherche>*:not(:last-child) {
+    margin-bottom: 20px;
+}
+
+.container.recherche div.container.search-form {
+    display: block;
+    border-radius: var(--angle-radius);
+    background-color: white;
+    padding: 15px;
+    padding-top: 0px;
+}
+
+.container.recherche div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container.recherche div.champs-autres {
+    padding-top: 0px;
+    padding-bottom: 0px;
+}
+
+.recherche input.champ-recherche {
+    border-radius: var(--angle-radius) 0px 0px var(--angle-radius);
+    border-width: 1px;
+    border-color: white;
+    width: 95%;
+    height: 70px;
+    font-size: 25px;
+    margin: 0px;
+}
+
+.recherche input.champ-recherche[type='text']:focus {
+    --pico-box-shadow: none;
+    border-color: var(--button-color);
+}
+
+.bouton-recherche {
+    border-radius: 0px var(--angle-radius) var(--angle-radius) 0px;
+    line-height: var(--pico-line-height);
+    height: 70px;
+    width: 70px;
+    padding: 10px;
+    margin: 0px;
+}
+
+select.champ-select {
+    margin: 0px;
+    line-height : 1;
+    font-size: 15px;
+}
+
+.search-form fieldset {
+    padding: 0px;
+    margin: 0px;
+    margin-top: -5px;
+}
+
+.search-form fieldset legend {
+    position: relative;
+    top: 10px;
+    background-color: white;
+    padding: 1px 6px;
+
+    font-size: 13px;
+    margin: 0px;
+    margin-left: 10px;
+    text-wrap: nowrap;
+}
+
+legend.legend-not-shown {
+    opacity: 0;
 }
 
 
@@ -90,29 +192,30 @@ html p{
 /*    NOTICE BOARDS RULES     */
 
 .container.big-list {
-  background-color: var(--bg-color);
-  border-radius: 20px;
-  padding: 15px;
+    background-color: var(--bg-color);
+    border-radius: var(--angle-radius);
+    padding: 15px;
 }
 
-.container.big-list > *:not(:last-child) {
-    margin-bottom: 15px; 
-} 
+.container.big-list>*:not(:last-child) {
+    margin-bottom: 15px;
+}
 
 .headlines {
-  background-color: var(--bg-color);
-  border-radius: 20px;
+    background-color: var(--bg-color);
+    border-radius: var(--angle-radius);
 }
 
 .headline {
-  background-color: white;
-  padding: 10px;
-  font-size: 13px;
-  border-radius: 15px;
+    background-color: white;
+    padding: 10px;
+    font-size: 13px;
+    border-radius: var(--angle-radius);
+    text-align: left;
 }
 
 .headline h3 {
-  font-size: 17px;
+    font-size: 17px;
 }
 
 .tags {
@@ -123,27 +226,31 @@ html p{
 }
 
 .tag {
-  border-radius: 10px;
-  background-color: var(--tag-bg-color);
-  color: #666666;
-  padding: 2px 7px;
-  margin: 3px 3px 3px 0px;
-  font-size: 10px;
+    border-radius: 10px;
+    background-color: var(--tag-bg-color);
+    color: #666666;
+    padding: 2px 7px;
+    margin: 3px 3px 3px 0px;
+    font-size: 10px;
 }
 
 .tags:last-child {
-  margin-right: 0px;
+    margin-right: 0px;
+}
+
+.bouton-suivant {
+    height: 50px;
 }
 
 
 /*    DOCUMENT RULES     */
 
 .document h3 {
-  font-size: 25px;
+    font-size: 25px;
 }
 
 .content {
-  text-justify: auto;
-  font-size: 15px;
-  margin: 15px 0px 25px 0px;
+    text-justify: auto;
+    font-size: 15px;
+    margin: 15px 0px 25px 0px;
 }

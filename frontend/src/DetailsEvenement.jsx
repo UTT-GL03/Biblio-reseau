@@ -11,17 +11,17 @@ function DetailsEvenement() {
       fetch(`http://localhost:5984/biblio-reseau/${id}`)
         .then(x => x.json())
         .then(data => {
-          setEvenement(data)
+            setEvenement(data)
         })
 
     }, [id])
 
   if (!evenement) {
     return (
-      <main className="container">
-        <h3>Événement introuvable</h3>
-        <Link to="/">Retour à l'accueil</Link>
-      </main>
+        <main className="container">
+            <h3>Événement introuvable</h3>
+            <Link to="/">Retour à l'accueil</Link>
+        </main>
     )
   }
 

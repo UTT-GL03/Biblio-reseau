@@ -38,12 +38,50 @@ services:
     image: curlimages/curl
     entrypoint: ["/bin/sh","-c"]
     volumes:
+      - ./backend/docs-by-furthest.json:/docs-by-furthest.json
+      - ./backend/docs-by-soonest.json:/docs-by-soonest.json
+      - ./backend/docs-creator-asc.json:/docs-creator-asc.json
+      - ./backend/docs-creator-desc.json:/docs-creator-desc.json
+      - ./backend/docs-dispo-asc.json:/docs-dispo-asc.json
+      - ./backend/docs-dispo-desc.json:/docs-dispo-desc.json
+      - ./backend/docs-issued-latest.json:/docs-issued-latest.json
+      - ./backend/docs-issued-soonest.json:/docs-issued-soonest.json
+      - ./backend/docs-langue-asc.json:/docs-langue-asc.json
+      - ./backend/docs-title-asc.json:/docs-title-asc.json
+      - ./backend/docs-title-desc.json:/docs-title-desc.json
+      - ./backend/docs-type-asc.json:/docs-type-asc.json
+      - ./backend/docs-type-desc.json:/docs-type-desc.json
+      - ./backend/events-by-furthest.json:/events-by-furthest.json
       - ./backend/events-by-soonest.json:/events-by-soonest.json
-      - ./backend/docs-by-latest.json:/docs-by-latest.json
+      - ./backend/events-creator-asc.json:/events-creator-asc.json
+      - ./backend/events-creator-desc.json:/events-creator-desc.json
+      - ./backend/events-lieu-asc.json:/events-lieu-asc.json
+      - ./backend/events-lieu-desc.json:/events-lieu-desc.json
+      - ./backend/events-title-asc.json:/events-title-asc.json
+      - ./backend/events-title-desc.json:/events-title-desc.json
     command:
       - |
+        curl -X POST http://backend:5984/biblio-reseau/_index -H "Content-Type: application/json" -d @/docs-by-furthest.json -u '${COUCHDB_USER}:${COUCHDB_PASSWORD}'
+        curl -X POST http://backend:5984/biblio-reseau/_index -H "Content-Type: application/json" -d @/docs-by-soonest.json -u '${COUCHDB_USER}:${COUCHDB_PASSWORD}'
+        curl -X POST http://backend:5984/biblio-reseau/_index -H "Content-Type: application/json" -d @/docs-creator-asc.json -u '${COUCHDB_USER}:${COUCHDB_PASSWORD}'
+        curl -X POST http://backend:5984/biblio-reseau/_index -H "Content-Type: application/json" -d @/docs-creator-desc.json -u '${COUCHDB_USER}:${COUCHDB_PASSWORD}'
+        curl -X POST http://backend:5984/biblio-reseau/_index -H "Content-Type: application/json" -d @/docs-dispo-asc.json -u '${COUCHDB_USER}:${COUCHDB_PASSWORD}'
+        curl -X POST http://backend:5984/biblio-reseau/_index -H "Content-Type: application/json" -d @/docs-dispo-desc.json -u '${COUCHDB_USER}:${COUCHDB_PASSWORD}'
+        curl -X POST http://backend:5984/biblio-reseau/_index -H "Content-Type: application/json" -d @/docs-issued-latest.json -u '${COUCHDB_USER}:${COUCHDB_PASSWORD}'
+        curl -X POST http://backend:5984/biblio-reseau/_index -H "Content-Type: application/json" -d @/docs-issued-soonest.json -u '${COUCHDB_USER}:${COUCHDB_PASSWORD}'
+        curl -X POST http://backend:5984/biblio-reseau/_index -H "Content-Type: application/json" -d @/docs-langue-asc.json -u '${COUCHDB_USER}:${COUCHDB_PASSWORD}'
+        curl -X POST http://backend:5984/biblio-reseau/_index -H "Content-Type: application/json" -d @/docs-title-asc.json -u '${COUCHDB_USER}:${COUCHDB_PASSWORD}'
+        curl -X POST http://backend:5984/biblio-reseau/_index -H "Content-Type: application/json" -d @/docs-title-desc.json -u '${COUCHDB_USER}:${COUCHDB_PASSWORD}'
+        curl -X POST http://backend:5984/biblio-reseau/_index -H "Content-Type: application/json" -d @/docs-type-asc.json -u '${COUCHDB_USER}:${COUCHDB_PASSWORD}'
+        curl -X POST http://backend:5984/biblio-reseau/_index -H "Content-Type: application/json" -d @/docs-type-desc.json -u '${COUCHDB_USER}:${COUCHDB_PASSWORD}'
+        curl -X POST http://backend:5984/biblio-reseau/_index -H "Content-Type: application/json" -d @/events-by-furthest.json -u '${COUCHDB_USER}:${COUCHDB_PASSWORD}'
         curl -X POST http://backend:5984/biblio-reseau/_index -H "Content-Type: application/json" -d @/events-by-soonest.json -u '${COUCHDB_USER}:${COUCHDB_PASSWORD}'
-        curl -X POST http://backend:5984/biblio-reseau/_index -H "Content-Type: application/json" -d @/docs-by-latest.json -u '${COUCHDB_USER}:${COUCHDB_PASSWORD}'
+        curl -X POST http://backend:5984/biblio-reseau/_index -H "Content-Type: application/json" -d @/events-creator-asc.json -u '${COUCHDB_USER}:${COUCHDB_PASSWORD}'
+        curl -X POST http://backend:5984/biblio-reseau/_index -H "Content-Type: application/json" -d @/events-creator-desc.json -u '${COUCHDB_USER}:${COUCHDB_PASSWORD}'
+        curl -X POST http://backend:5984/biblio-reseau/_index -H "Content-Type: application/json" -d @/events-lieu-asc.json -u '${COUCHDB_USER}:${COUCHDB_PASSWORD}'
+        curl -X POST http://backend:5984/biblio-reseau/_index -H "Content-Type: application/json" -d @/events-lieu-desc.json -u '${COUCHDB_USER}:${COUCHDB_PASSWORD}'
+        curl -X POST http://backend:5984/biblio-reseau/_index -H "Content-Type: application/json" -d @/events-title-asc.json -u '${COUCHDB_USER}:${COUCHDB_PASSWORD}'
+        curl -X POST http://backend:5984/biblio-reseau/_index -H "Content-Type: application/json" -d @/events-title-desc.json -u '${COUCHDB_USER}:${COUCHDB_PASSWORD}'
     depends_on:
       accessible_backend:
         condition: service_completed_successfully

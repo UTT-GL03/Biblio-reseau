@@ -1,0 +1,10 @@
+{
+  "index": {
+    "fields": [
+      {"objectType" : "desc"},
+      {"creator" : "desc"}
+    ]
+  },
+  "name": "events-creator-desc",
+  "type": "json"
+}

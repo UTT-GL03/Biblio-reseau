@@ -1,0 +1,10 @@
+{
+  "index": {
+    "fields": [
+      {"objectType" : "asc"},
+      {"added" : "desc"}
+    ]
+  },
+  "name": "docs-by-soonest",
+  "type": "json"
+}

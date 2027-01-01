@@ -1,0 +1,10 @@
+{
+  "index": {
+    "fields": [
+      {"objectType" : "asc"},
+      {"title" : "desc"}
+    ]
+  },
+  "name": "docs-title-desc",
+  "type": "json"
+}

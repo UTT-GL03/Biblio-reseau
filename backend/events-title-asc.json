@@ -2,9 +2,9 @@
   "index": {
     "fields": [
       {"objectType" : "desc"},
-      {"added" : "desc"}
+      {"title" : "asc"}
     ]
   },
-  "name": "docs-by-latest",
+  "name": "events-title-asc",
   "type": "json"
 }

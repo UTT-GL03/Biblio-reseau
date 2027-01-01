@@ -1,0 +1,10 @@
+{
+  "index": {
+    "fields": [
+      {"objectType" : "asc"},
+      {"langue" : "asc"}
+    ]
+  },
+  "name": "docs-langue-asc",
+  "type": "json"
+}
