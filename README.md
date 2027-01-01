@@ -218,7 +218,7 @@ Les pages contenant les informations précises des événement ont pour HTTP-URI
 
 ![capture d'écran page événement](./image/Capture_ecran_event.png)
 
-**Fig. 6 :** Prototype de la page événement
+**Fig. 8 :** Prototype de la page événement
 
 De même que précédemment, nous avons tenté d'implémenter cette page (cf. Fig. 8) conformément à ce que prévoyait la maquette. Notons que nous n'avons pas implémenté les images mais celle-ci apparaîtrons. Nous devrons trouver un moyen pour réduire l'impact que cela engendrera. 
 
@@ -379,7 +379,7 @@ Par ailleurs, comme nous l'avions défini au départ, il est d'usage et souhaita
 Par conséquent, l'application permettra de charger d'autres documents et d'autres événement à la demande de l'usager et de manière progressive.
 
 ![More](./docs/headlines2_screenshot.png)
-__Fig.4__: Chargement progressif (à la demande) des titres des documents (copie d'écran).
+__Fig.9__: Chargement progressif (à la demande) des titres des documents (copie d'écran).
 
 |                 | cpu (Wh)   | mem (Wh)   | disk (Wh) | network (Wh)       | screen (Wh) | total (Wh)   |
 | --------------- | ---------- | ---------- | --------- | ------------------ | ----------- | ------------ | 
@@ -400,11 +400,42 @@ En l'état, la consommation électrique est constante par rapport à la volumét
 
 L'enjeu dans les améliorations à venir de l'application sera de veiller à conserver cette sobriété.
 
+### Amélioration et impact environnemental 
 
+Après avoir fait l'impact environnemental du projet en version 2.0.0, donc avec les fonctionnalités de base que nous voulions implémenter, nous avons décider d'ajouter des fonctionnalités en plus afin de voir l'impact de ces dernières. L'idée est donc de garder une sobriété écologique, tout en améliorant notre solution. 
 
+Notre idée de base pour cette application est que les utilisateurs puissent chercher une ressource ou un événement spécifique parmi un grande base de données comportant de nombreux documents. Nous avons donc implémenté une barre de recherche avec plusieurs paramètres de recherche pour que les utilisateurs puissent avoir accès au catalogue complet. 
 
+![capture d'écran page affichage générale avec barre de recherche](./image/capture_ecran_barre_recherche.png)
+**Fig. 10 :** Fonctionnalité barre de recherche 
 
+Nous avons fait l'analyse de l'impact environnemental après l'ajout de cette fonctionnalité. Voici les résultats pour le scénario prioritaire : 
 
+| consulter accueil | cpu (Wh)                      | mem (Wh)                         | disk (Wh) | network (Wh)                       | screen (Wh) | total (Wh)   |
+| --------------- | ----------------------------- | -------------------------------- | --- | ------------------ | ----------- | ------------ | 
+| Navigateur      | <del>0.0075</del><br/>0,00060 | <del>0,000044</del><br/>0,000044 | 0,0 | <del><mark>0,0020</mark></del><br/>0,00201| 0,069       | <del>0,70</del><br/>0,071 |
+| Serveur Web     | <del>0,0000046</del><br>0.0000036 | <del>0,0000033</del><br/>0.0000032 | 0,0 | 0,0020 | 0,0 | 0,0020 |
+| Base de données | <del>0,0083</del><br/>0,00068 | <del>0,000093</del><br/>0.00014 | 0,0 | <del><mark>0,000031</mark></del><br/>0,000030 | 0,0 | <del>0,00096</del><br/>0,00085 |
+
+__Tab.14__ : Effet sur la consommation énergétique de la consultation de l'accueil 
+
+| (Affichage document)                   | cpu (Wh)   | mem (Wh)   | disk (Wh) | network (Wh)  | screen (Wh) | total (Wh) |
+| --------------------- | ---------- | ---------- | --------- | ------------- | ----------- | ---------- | 
+| Navigateur            | 0.00063     |  0.000043  |  0.0      | 0.0021          | 0.069       |  0.071      |
+| Serveur Web           | 0.0000034  |  0.0000032 |  0.0      | 0.0020          | 0.0         |  0.0020    |
+| Base de données       | 0.00072     |  0.00014 |  0.0      | 0.000026          | 0.0         |  0.00088     |
+
+__Tab.15__ : Effet sur la consommation énergétique de la consultation de document après ajout de la barre de recherche
+
+| (Consulter document)                | cpu (Wh)   | mem (Wh)   | disk (Wh) | network (Wh)  | screen (Wh) | total (Wh) |
+| ------------------ | ---------- | ---------- | --------- | ------------- | ----------- | ---------- | 
+| Navigateur         | 0.00064    |  0.000043  |  0.0      | 0.0020        | 0.069       |  0.071     |
+| Serveur Web        | 0.0000035  |  0.0000031 |  0.0      | 0.0020        | 0.0         |  0.0020    |
+| Base de données    | 0.00071    |  0.0000014 |  0.0      | 0.0000065     | 0.0         |  0.00085    |
+
+__Tab.16__ : Effet sur la consommation énergétique de la consultation d'un document
+
+Si on observe les tableaux, on peut voir qu'il y a quelques changements mais que c'est dernier ne sont pas significatifs. On voit tout de même que 
 
 
 [^1]: Selon les chiffres de population de 2023 (source : [INSEE](https://www.insee.fr/fr/statistiques/1405599?geo=COM-10387+COM-10060+COM-10321+COM-10081+COM-10297+COM-10340+COM-10362+COM-10067+COM-10333+COM-10343+COM-10357))
